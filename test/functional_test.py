@@ -10,9 +10,9 @@ def browser():
 
 
 @pytest.mark.django_db(transaction=True)
-def test_can_start_a_poll(browser):
-    browser.get(f"http://localhost:8000/polls/")
+def test_can_start_a_poll(browser, live_server):
+    browser.get(f"{live_server.url}/polls/")
 
-    assert "polls" in browser.page_source
+    assert "Hello, world. You're at the polls index." in browser.page_source
 
-    pytest.fail("Finish the test!")
+    #pytest.fail("Finish the test!")
